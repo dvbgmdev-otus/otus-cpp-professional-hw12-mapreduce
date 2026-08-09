@@ -1,14 +1,15 @@
 .PHONY: all clean
 
-all: bin/mapper bin/reducer
+PROGRAMS := mapper reducer mapper_mean reducer_mean mapper_variance reducer_variance
+TARGETS := $(addprefix bin/,$(PROGRAMS))
 
-bin/mapper:
-	mkdir -p bin
-	g++ -o $@ mapper.cpp
+all: $(TARGETS)
 
-bin/reducer:
+bin:
 	mkdir -p bin
-	g++ -o $@ reducer.cpp
+
+bin/%: %.cpp | bin
+	g++ -o $@ $<
 
 clean:
 	rm -rf bin output
